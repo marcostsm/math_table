@@ -38,12 +38,31 @@
 				background-color: #28a745;
 				border-color: #1e7e34;
 			}
+			.select_a_btn {
+				background-color: #f3f041;
+				border-color: #c7c436;
+			}
 			.a_div {
+				width: 45%;
 				margin-bottom: 20px;
 				display: flex;
 				flex-direction: row;
-				justify-content: space-between;
-				width: 20%;
+				justify-content: space-evenly;
+			}
+			.select {
+				display: flex;
+				flex-direction: row;
+				align-items: center;
+			}
+
+			.box_color {
+				background-color: #fff;
+				border-color: #1b73bb;
+			}
+
+			.box {
+				height: 2rem;
+				width: 2rem;
 			}
 		</style>
 	</head>
@@ -52,35 +71,81 @@
 		<div class="a_div">
 			<div class="dv">
 				<h4>Expressões</h4>
-				<button onclick="selectExp(0)" id="exp_0">2 + 3 × 4</button>
-				<button onclick="selectExp(1)" id="exp_1">15 ÷ 3 + 1</button>
-				<button onclick="selectExp(2)" id="exp_2">2³ + 1</button>
-				<button onclick="selectExp(3)" id="exp_3">√25 - 1</button>
-				<button onclick="selectExp(4)" id="exp_4">6 × (2 + 1)</button>
-				<button onclick="selectExp(5)" id="exp_5">20 - 3 × 4</button>
-				<button onclick="selectExp(6)" id="exp_6">(4² ÷ 2) + 2</button>
-				<button onclick="selectExp(7)" id="exp_7">(5 + 3) × 2</button>
+
+				<div class="select">
+					<button onclick="selectExp(0)" id="exp_0">2 + 3 × 4</button>
+					<button id="sece_0" class="box box_color" onclick="selectExp(0)"></button>
+				</div>
+				<div class="select">
+					<button onclick="selectExp(1)" id="exp_1">15 ÷ 3 + 1</button>
+					<button id="sece_1" class="box box_color" onclick="selectExp(1)"></button>
+				</div>
+				<div class="select">
+					<button onclick="selectExp(2)" id="exp_2">2³ + 1</button>
+					<button id="sece_2" class="box box_color" onclick="selectExp(2)"></button>
+				</div>
+				<div class="select">
+					<button onclick="selectExp(3)" id="exp_3">√25 - 1</button>
+					<button id="sece_3" class="box box_color" onclick="selectExp(3)"></button>
+				</div>
+				<div class="select">
+					<button onclick="selectExp(4)" id="exp_4">6 × (2 + 1)</button>
+					<button id="sece_4" class="box box_color" onclick="selectExp(4)"></button>
+				</div>
+				<div class="select">
+					<button onclick="selectExp(5)" id="exp_5">(4² ÷ 2) + 2</button>
+					<button id="sece_5" class="box box_color" onclick="selectExp(5)"></button>
+				</div>
+				<div class="select">
+					<button onclick="selectExp(6)" id="exp_6">20 - 3 × 4</button>
+					<button id="sece_6" class="box box_color" onclick="selectExp(6)"></button>
+				</div>
+				<div class="select">
+					<button onclick="selectExp(7)" id="exp_7">(5 + 3) × 2</button>
+					<button id="sece_7" class="box box_color" onclick="selectExp(7)"></button>
+				</div>
 			</div>
 			<div class="dv">
 				<h4>Resultados</h4>
-				<button onclick="selectRes(3)" id="res_3">4</button>
-				<button onclick="selectRes(5)" id="res_5">8</button>
-				<button onclick="selectRes(0)" id="res_0">14</button>
-				<button onclick="selectRes(1)" id="res_1">6</button>
-				<button onclick="selectRes(7)" id="res_7">16</button>
-				<button onclick="selectRes(2)" id="res_2">9</button>
-				<button onclick="selectRes(4)" id="res_4">18</button>
-				<button onclick="selectRes(6)" id="res_6">10</button>
+				<div class="select">
+					<button id="secr_3" class="box box_color" onclick="selectRes(3)"></button>
+					<button onclick="selectRes(3)" id="res_3">4</button>
+				</div>
+				<div class="select">
+					<button id="secr_6" class="box box_color" onclick="selectRes(6)"></button>
+					<button onclick="selectRes(6)" id="res_6">8</button>
+				</div>
+				<div class="select">
+					<button id="secr_0" class="box box_color" onclick="selectRes(0)"></button>
+					<button onclick="selectRes(0)" id="res_0">14</button>
+				</div>
+				<div class="select">
+					<button id="secr_1" class="box box_color" onclick="selectRes(1)"></button>
+					<button onclick="selectRes(1)" id="res_1">6</button>
+				</div>
+				<div class="select">
+					<button id="secr_7" class="box box_color" onclick="selectRes(7)"></button>
+					<button onclick="selectRes(7)" id="res_7">16</button>
+				</div>
+				<div class="select">
+					<button id="secr_2" class="box box_color" onclick="selectRes(2)"></button>
+					<button onclick="selectRes(2)" id="res_2">9</button>
+				</div>
+				<div class="select">
+					<button id="secr_4" class="box box_color" onclick="selectRes(4)"></button>
+					<button onclick="selectRes(4)" id="res_4">18</button>
+				</div>
+				<div class="select">
+					<button id="secr_5" class="box box_color" onclick="selectRes(5)"></button>
+					<button onclick="selectRes(5)" id="res_5">10</button>
+				</div>
 			</div>
 		</div>
-		<p id="info"></p>
+		<button class="box" id="bool" disabled>F</button>
 		<button onclick="reset()">Reiniciar</button>
 
 		<script>
-			let info = document.getElementById('info');
-
-			let selectedExp = null;
-			let selectedExpElement = null;
+			let bool = document.getElementById('bool');
 
 			let correctResults = {
 				0: 14,
@@ -89,70 +154,103 @@
 				3: 4,
 				4: 18,
 				5: 8,
-				6: 8,
+				6: 10,
 				7: 16,
 			};
 
-			function selectExp(index) {
-				if (selectedExpElement) {
-					selectedExpElement.classList.remove('selected');
+			function reset() {
+				for (let idx = 0; idx < 8; idx++) {
+					let expBtn = document.getElementById(`exp_${idx}`);
+					let resBtn = document.getElementById(`res_${idx}`);
+					let oexpBtn = document.getElementById(`sece_${idx}`);
+					let oresBtn = document.getElementById(`secr_${idx}`);
+					resBtn.classList.remove('red', 'green');
+					expBtn.classList.remove('red', 'green');
+					oresBtn.classList.remove('red', 'green');
+					oexpBtn.classList.remove('red', 'green');
+					oresBtn.classList.add('box_color');
+					oexpBtn.classList.add('box_color');
 				}
-
-				selectedExp = index;
-				selectedExpElement = document.getElementById(`exp_${index}`);
-				selectedExpElement.classList.add('selected');
+				selectedExp = null;
+				selectedExpElement = null;
+				selectedRes = null;
+				selectedResElement = null;
+				bool.classList.remove('green', 'red');
+				bool.innerHTML = 'F';
 			}
 
-			function selectRes(index) {
-				if (selectedExp === null) {
-					alert('Primeiro escolha uma expressão!');
-					reset();
-					return;
+			let selectedExp = null;
+			let selectedExpElement = null;
+			let selectedRes = null;
+			let selectedResElement = null;
+
+			function selectExp(idx) {
+				if (selectedExpElement) {
+					selectedExpElement.classList.remove('green');
+					selectedExpElement.classList.add('box_color');
 				}
-				verify(index);
+
+				selectedExp = idx;
+				selectedExpElement = document.getElementById(`sece_${idx}`);
+				selectedExpElement.classList.remove('box_color');
+				selectedExpElement.classList.add('green');
+
+				if (selectedRes != null) {
+					verify();
+				}
+			}
+
+			function selectRes(idx) {
+				if (selectedResElement) {
+					selectedResElement.classList.remove('green');
+					selectedResElement.classList.add('box_color');
+				}
+
+				selectedRes = idx;
+				selectedResElement = document.getElementById(`secr_${idx}`);
+				selectedResElement.classList.remove('box_color');
+				selectedResElement.classList.add('green');
+
+				if (selectedExp != null) {
+					verify();
+				}
 			}
 
 			function verify(resultIndex) {
 				let correctAnswer = correctResults[selectedExp];
-				let selectedAnswer = correctResults[resultIndex];
+				let selectedAnswer = correctResults[selectedRes];
+
+				console.log(correctAnswer === selectedAnswer);
 
 				if (correctAnswer === selectedAnswer) {
-					selectedExpElement.classList.remove('selected');
 					for (let idx = 0; idx < 8; idx++) {
 						let expBtn = document.getElementById(`exp_${idx}`);
 						let resBtn = document.getElementById(`res_${idx}`);
-						if (idx === resultIndex) {
+						if (idx === selectedRes) {
 							expBtn.classList.add('green');
 							resBtn.classList.add('green');
 						} else {
 							expBtn.classList.add('red');
 							resBtn.classList.add('red');
 						}
-						expBtn.disabled = true;
-						resBtn.disabled = true;
 					}
-					info.innerHTML = 'Resultado correto!';
+					bool.classList.remove('red');
+					bool.classList.add('green');
+					bool.innerHTML = 'V';
 				} else {
-					if (selectedExpElement) {
-						selectedExpElement.classList.remove('selected');
-						selectedExpElement = null;
-					}
-					info.innerHTML = 'Resultado errado, tente novamente.';
-				}
-			}
+					for (let idx = 0; idx < 8; idx++) {
+						let expBtn = document.getElementById(`exp_${idx}`);
+						let resBtn = document.getElementById(`res_${idx}`);
 
-			function reset() {
-				for (let idx = 0; idx < 8; idx++) {
-					let expBtn = document.getElementById(`exp_${idx}`);
-					let resBtn = document.getElementById(`res_${idx}`);
-					resBtn.classList.remove('red', 'green');
-					expBtn.classList.remove('red', 'green');
-					expBtn.disabled = false;
-					resBtn.disabled = false;
+						expBtn.classList.remove('red', 'green');
+						resBtn.classList.remove('red', 'green');
+						selectedExpElement.classList.remove('red');
+						selectedResElement.classList.remove('red');
+					}
+					bool.classList.remove('green');
+					bool.classList.add('red');
+					bool.innerHTML = 'F';
 				}
-				selectedExp = null;
-				selectedExpElement = null;
-				info.innerHTML = '';
 			}
 		</script>
 	</body>
