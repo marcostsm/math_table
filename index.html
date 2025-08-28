@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Tabela Matemática</title>
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+			body {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				font-family: 'Roboto', sans-serif;
+			}
+			.dv {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+			}
+			button {
+				height: 2rem;
+				width: 6rem;
+				border-radius: 4px;
+				color: #fff;
+				background-color: #28a1da;
+				border-color: #1b73bb;
+				margin: 2px;
+			}
+			.selected {
+				background-color: #00789c;
+				border-color: #0f5288;
+			}
+			.red {
+				background-color: #e73b3b;
+				border-color: #b92020;
+			}
+			.green {
+				background-color: #28a745;
+				border-color: #1e7e34;
+			}
+			.a_div {
+				margin-bottom: 20px;
+				display: flex;
+				flex-direction: row;
+				justify-content: space-between;
+				width: 20%;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Tabela Matemática</h1>
+		<div class="a_div">
+			<div class="dv">
+				<h4>Expressões</h4>
+				<button onclick="selectExp(0)" id="exp_0">2 + 3 × 4</button>
+				<button onclick="selectExp(1)" id="exp_1">15 ÷ 3 + 1</button>
+				<button onclick="selectExp(2)" id="exp_2">2³ + 1</button>
+				<button onclick="selectExp(3)" id="exp_3">√25 - 1</button>
+				<button onclick="selectExp(4)" id="exp_4">6 × (2 + 1)</button>
+				<button onclick="selectExp(5)" id="exp_5">20 - 3 × 4</button>
+				<button onclick="selectExp(6)" id="exp_6">(4² ÷ 2) + 2</button>
+				<button onclick="selectExp(7)" id="exp_7">(5 + 3) × 2</button>
+			</div>
+			<div class="dv">
+				<h4>Resultados</h4>
+				<button onclick="selectRes(3)" id="res_3">4</button>
+				<button onclick="selectRes(5)" id="res_5">8</button>
+				<button onclick="selectRes(0)" id="res_0">14</button>
+				<button onclick="selectRes(1)" id="res_1">6</button>
+				<button onclick="selectRes(7)" id="res_7">16</button>
+				<button onclick="selectRes(2)" id="res_2">9</button>
+				<button onclick="selectRes(4)" id="res_4">18</button>
+				<button onclick="selectRes(6)" id="res_6">10</button>
+			</div>
+		</div>
+		<p id="info"></p>
+		<button onclick="reset()">Reiniciar</button>
+
+		<script>
+			let info = document.getElementById('info');
+
+			let selectedExp = null;
+			let selectedExpElement = null;
+
+			let correctResults = {
+				0: 14,
+				1: 6,
+				2: 9,
+				3: 4,
+				4: 18,
+				5: 8,
+				6: 8,
+				7: 16,
+			};
+
+			function selectExp(index) {
+				if (selectedExpElement) {
+					selectedExpElement.classList.remove('selected');
+				}
+
+				selectedExp = index;
+				selectedExpElement = document.getElementById(`exp_${index}`);
+				selectedExpElement.classList.add('selected');
+			}
+
+			function selectRes(index) {
+				if (selectedExp === null) {
+					alert('Primeiro escolha uma expressão!');
+					reset();
+					return;
+				}
+				verify(index);
+			}
+
+			function verify(resultIndex) {
+				let correctAnswer = correctResults[selectedExp];
+				let selectedAnswer = correctResults[resultIndex];
+
+				if (correctAnswer === selectedAnswer) {
+					selectedExpElement.classList.remove('selected');
+					for (let idx = 0; idx < 8; idx++) {
+						let expBtn = document.getElementById(`exp_${idx}`);
+						let resBtn = document.getElementById(`res_${idx}`);
+						if (idx === resultIndex) {
+							expBtn.classList.add('green');
+							resBtn.classList.add('green');
+						} else {
+							expBtn.classList.add('red');
+							resBtn.classList.add('red');
+						}
+						expBtn.disabled = true;
+						resBtn.disabled = true;
+					}
+					info.innerHTML = 'Resultado correto!';
+				} else {
+					if (selectedExpElement) {
+						selectedExpElement.classList.remove('selected');
+						selectedExpElement = null;
+					}
+					info.innerHTML = 'Resultado errado, tente novamente.';
+				}
+			}
+
+			function reset() {
+				for (let idx = 0; idx < 8; idx++) {
+					let expBtn = document.getElementById(`exp_${idx}`);
+					let resBtn = document.getElementById(`res_${idx}`);
+					resBtn.classList.remove('red', 'green');
+					expBtn.classList.remove('red', 'green');
+					expBtn.disabled = false;
+					resBtn.disabled = false;
+				}
+				selectedExp = null;
+				selectedExpElement = null;
+				info.innerHTML = '';
+			}
+		</script>
+	</body>
+</html>
